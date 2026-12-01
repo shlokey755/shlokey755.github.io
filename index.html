@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitHub: Shlokey755</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      background: #f5f5f5;
+      line-height: 1.2;
+      overflow-x: hidden;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      gap: 0;
+    }
+
+    /* SECTION A: Black with white inverses */
+    .section-a {
+      background: #000000;
+      padding: 6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    .section-a::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(135deg, transparent 48%, #ffffff 48%, #ffffff 52%, transparent 52%),
+        linear-gradient(45deg, transparent 48%, #ffffff 48%, #ffffff 52%, transparent 52%);
+      background-size: 120px 120px;
+      background-position: 0 0, 60px 60px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .section-a:hover::before {
+      opacity: 0.03;
+    }
+
+    /* SECTION B: White with black inverses */
+    .section-b {
+      background: #ffffff;
+      padding: 6vw;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      position: relative;
+      overflow: hidden;
+      border-left: 1px solid #000000;
+      height: 100vh;
+    }
+
+    .section-b::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        linear-gradient(135deg, transparent 48%, #000000 48%, #000000 52%, transparent 52%),
+        linear-gradient(45deg, transparent 48%, #000000 48%, #000000 52%, transparent 52%);
+      background-size: 120px 120px;
+      background-position: 0 0, 60px 60px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .section-b:hover::before {
+      opacity: 0.03;
+    }
+
+    /* Header / Logo */
+    .header {
+      margin-bottom: 4rem;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .section-a .logo {
+      color: #ffffff;
+    }
+
+    .section-b .logo {
+      color: #000000;
+    }
+
+    /* Interactive blocks */
+    .blocks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 3rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .block {
+      aspect-ratio: 1;
+      border: 2px solid;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Section A blocks */
+    .section-a .block {
+      background: #000000;
+      color: #ffffff;
+      border-color: #333333;
+    }
+
+    .section-a .block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #ffffff;
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .section-a .block:hover {
+      color: #000000;
+      border-color: #000000;
+      transform: scale(1.04);
+    }
+
+    .section-a .block:hover::before {
+      opacity: 1;
+    }
+
+    /* Section B blocks */
+    .section-b .block {
+      background: #ffffff;
+      color: #000000;
+      border-color: #cccccc;
+    }
+
+    .section-b .block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #000000;
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .section-b .block:hover {
+      color: #ffffff;
+      border-color: #000000;
+      transform: scale(1.04);
+    }
+
+    .section-b .block:hover::before {
+      opacity: 1;
+    }
+
+    
+
+    /* Audio controls */
+    .audio-controls {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .section-a .audio-controls {
+      color: #ffffff;
+    }
+
+    .section-b .audio-controls {
+      color: #000000;
+    }
+
+    .play-button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid;
+      border-radius: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: transparent;
+      font-size: 16px;
+      position: relative;
+    }
+
+    .section-a .play-button {
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .section-a .play-button:hover {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .section-b .play-button {
+      color: #000000;
+      border-color: #000000;
+    }
+
+    .section-b .play-button:hover {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .volume-slider {
+      width: 100px;
+      height: 2px;
+      accent-color: currentColor;
+      cursor: pointer;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .section-a,
+      .section-b {
+        height: auto;
+        min-height: 100vh;
+        padding: 5rem 6vw 6vw 6vw;
+      }
+
+      .section-b {
+        border-left: none;
+        border-top: 1px solid #000000;
+      }
+
+      .blocks {
+        grid-template-columns: repeat(2, 1fr);
+        margin-bottom: 2rem;
+      }
+
+      .header {
+        margin-bottom: 3rem;
+      }
+
+      .section-a .logo,
+      .section-b .logo {
+        font-size: 20px;
+      }
+
+      .cta-button {
+        padding: 14px 28px;
+        font-size: 12px;
+      }
+
+      .audio-controls {
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- SECTION A: Black -->
+  <div class="section-a">
+    <div class="header">
+      <div class="logo">VIBE</div>
+    </div>
+
+    <div class="blocks">
+      <a href="https://syph-3c8be.web.app/"><div class="block">SYPH</div></a>
+      <a href="https://github.com/shlokey755/NumScan/releases/download/v5.0/NumScan.apk"><div class="block">NumScan</div></a>
+      <a href="https://shlokey755.github.io/fogbound/"><div class="block">FogBound</div></a>
+      <a href="https://shlokey755.github.io/Vault/"><div class="block">Vault</div></a>
+    </div>
+
+    
+  </div>
+
+  <!-- SECTION B: White -->
+  <div class="section-b">
+    <div class="header">
+      <div class="logo">CODED</div>
+    </div>
+
+    <div class="blocks">
+      <a href="https://cfs-calculator.streamlit.app/"><div class="block">cfs-calc-py</div></a>
+      <a href="https://shlokey755.github.io/gato/"><div class="block">gato</div></a>
+      <a href="https://github.com/shlokey755/code-Snipes"><div class="block">code-snipes</div></a>
+      <a href="https://github.com/shlokey755/first-game"><div class="block">first-game</div></a>
+    </div>
+
+    
+  </div>
+</div>
+
+<script>
+  // Web Audio API - Synthwave Track Generator
+  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  let isPlaying = false;
+  let masterGain = audioContext.createGain();
+  masterGain.connect(audioContext.destination);
+  masterGain.gain.value = 0.3;
+
+  const playBtn = document.getElementById('playBtn');
+  const volSlider = document.getElementById('volSlider');
+
+  // Volume control
+  volSlider.addEventListener('input', (e) => {
+    masterGain.gain.value = (e.target.value / 100) * 0.3;
+  });
+
+  // Utility: Create an envelope
+  function createEnvelope(gain, attack, decay, sustain, release) {
+    const now = audioContext.currentTime;
+    gain.setValueAtTime(0, now);
+    gain.linearRampToValueAtTime(1, now + attack);
+    gain.linearRampToValueAtTime(sustain, now + attack + decay);
+    return now + attack + decay;
+  }
+
+  // Drum: Kick
+  function playKick(time, duration = 0.5) {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    
+    osc.connect(gain);
+    gain.connect(masterGain);
+    
+    osc.frequency.setValueAtTime(150, time);
+    osc.frequency.exponentialRampToValueAtTime(0.01, time + duration);
+    
+    gain.setValueAtTime(1, time);
+    gain.exponentialRampToValueAtTime(0.01, time + duration);
+    
+    osc.start(time);
+    osc.stop(time + duration);
+  }
+
+  // Drum: Snare
+  function playSnare(time, duration = 0.2) {
+    const noiseBuffer = audioContext.createBufferSource();
+    const noiseGain = audioContext.createGain();
+    const buffer = audioContext.createBuffer(1, audioContext.sampleRate * duration, audioContext.sampleRate);
+    const data = buffer.getChannelData(0);
+    
+    for (let i = 0; i < buffer.length; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    
+    noiseBuffer.buffer = buffer;
+    noiseBuffer.connect(noiseGain);
+    noiseGain.connect(masterGain);
+    
+    noiseGain.gain.setValueAtTime(0.5, time);
+    noiseGain.gain.exponentialRampToValueAtTime(0.01, time + duration);
+    
+    noiseBuffer.start(time);
+  }
+
+  // Drum: Hi-hat
+  function playHiHat(time, duration = 0.1) {
+    const noiseBuffer = audioContext.createBufferSource();
+    const noiseGain = audioContext.createGain();
+    const buffer = audioContext.createBuffer(1, audioContext.sampleRate * duration, audioContext.sampleRate);
+    const data = buffer.getChannelData(0);
+    
+    for (let i = 0; i < buffer.length; i++) {
+      data[i] = Math.random() * 2 - 1;
+    }
+    
+    noiseBuffer.buffer = buffer;
+    noiseBuffer.connect(noiseGain);
+    noiseGain.connect(masterGain);
+    
+    noiseGain.gain.setValueAtTime(0.2, time);
+    noiseGain.gain.exponentialRampToValueAtTime(0.01, time + duration);
+    
+    noiseBuffer.start(time);
+  }
+
+  // Bass synthesizer
+  function playBass(freq, time, duration, type = 'sine') {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const filter = audioContext.createBiquadFilter();
+    
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, time);
+    
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(800, time);
+    
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(masterGain);
+    
+    gain.setValueAtTime(0, time);
+    gain.linearRampToValueAtTime(0.15, time + 0.05);
+    gain.exponentialRampToValueAtTime(0.01, time + duration);
+    
+    osc.start(time);
+    osc.stop(time + duration);
+  }
+
+  // Melody synthesizer
+  function playMelody(freq, time, duration) {
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(freq, time);
+    
+    osc.connect(gain);
+    gain.connect(masterGain);
+    
+    gain.setValueAtTime(0, time);
+    gain.linearRampToValueAtTime(0.08, time + 0.02);
+    gain.exponentialRampToValueAtTime(0.01, time + duration);
+    
+    osc.start(time);
+    osc.stop(time + duration);
+  }
+
+  // Main sequencer
+  function playTrack() {
+    let time = audioContext.currentTime;
+    const tempo = 120; // BPM
+    const beatDuration = (60 / tempo) / 1000; // Convert to seconds
+    const barDuration = beatDuration * 4;
+
+    // 8-bar loop
+    for (let bar = 0; bar < 8; bar++) {
+      const barTime = time + bar * barDuration;
+
+      // Kicks: on 1, 2+, 3, 4
+      playKick(barTime, 0.4);
+      playKick(barTime + beatDuration * 1.5, 0.3);
+      playKick(barTime + beatDuration * 2, 0.4);
+      playKick(barTime + beatDuration * 3.5, 0.3);
+
+      // Snare: on 2 and 4
+      playSnare(barTime + beatDuration, 0.15);
+      playSnare(barTime + beatDuration * 3, 0.15);
+
+      // Hi-hats: eighth notes
+      for (let i = 0; i < 8; i++) {
+        playHiHat(barTime + (beatDuration / 2) * i, 0.08);
+      }
+
+      // Bass pattern
+      const bassPattern = [55, 55, 55, 49, 55, 55, 49, 49]; // A1, A1, A1, G#1, etc.
+      for (let i = 0; i < 4; i++) {
+        const freq = 27.5 * Math.pow(2, bassPattern[i % bassPattern.length] / 12);
+        playBass(freq, barTime + beatDuration * i, beatDuration * 0.9);
+      }
+
+      // Melody: every 2 bars
+      if (bar % 2 === 0) {
+        const melodyNotes = [
+          { freq: 440, time: 0 },          // A4
+          { freq: 494, time: beatDuration },    // B4
+          { freq: 523, time: beatDuration * 2 },    // C5
+          { freq: 587, time: beatDuration * 3 },    // D5
+        ];
+        
+        melodyNotes.forEach(note => {
+          playMelody(note.freq, barTime + note.time, beatDuration * 0.8);
+        });
+      }
+    }
+
+    // Schedule next loop
+    if (isPlaying) {
+      setTimeout(() => playTrack(), barDuration * 8 * 1000);
+    }
+  }
+
+  // Play button
+  playBtn.addEventListener('click', () => {
+    if (!isPlaying) {
+      isPlaying = true;
+      audioContext.resume().then(() => {
+        playBtn.textContent = '⏸';
+        playTrack();
+      });
+    } else {
+      isPlaying = false;
+      playBtn.textContent = '▶';
+    }
+  });
+
+  // Auto-start
+  window.addEventListener('click', () => {
+    if (audioContext.state === 'suspended') {
+      audioContext.resume();
+    }
+  });
+</script>
+
+</body>
+</html>
