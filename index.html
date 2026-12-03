@@ -22,20 +22,22 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       min-height: 100vh;
+      min-height: 100dvh;
       gap: 0;
     }
 
     /* SECTION A: Black with white inverses */
     .section-a {
       background: #000000;
-      padding: 6vw;
+      padding: clamp(1.25rem, 5vh, 4rem) clamp(1.25rem, 6vw, 6rem);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       align-items: stretch;
       position: relative;
       overflow: hidden;
-      height: 100vh;
+      min-height: 100vh;
+      min-height: 100dvh;
     }
 
     .section-a::before {
@@ -62,7 +64,7 @@
     /* SECTION B: White with black inverses */
     .section-b {
       background: #ffffff;
-      padding: 6vw;
+      padding: clamp(1.25rem, 5vh, 4rem) clamp(1.25rem, 6vw, 6rem);
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -70,7 +72,8 @@
       position: relative;
       overflow: hidden;
       border-left: 1px solid #000000;
-      height: 100vh;
+      min-height: 100vh;
+      min-height: 100dvh;
     }
 
     .section-b::before {
@@ -96,7 +99,7 @@
 
     /* Header / Logo */
     .header {
-      margin-bottom: 4rem;
+      margin-bottom: clamp(1.25rem, 5vh, 4rem);
     }
 
     .logo {
@@ -119,10 +122,24 @@
     .blocks {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 3rem;
+      gap: clamp(8px, 1.4vw, 16px);
+      width: min(100%, max(200px, calc(100vh - 20rem)));
+      width: min(100%, max(200px, calc(100dvh - 20rem)));
+      margin-bottom: 2rem;
       position: relative;
       z-index: 10;
+    }
+
+    .blocks a {
+      display: block;
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .blocks a:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 4px;
     }
 
     .block {
@@ -132,9 +149,12 @@
       align-items: center;
       justify-content: center;
       font-weight: 600;
-      font-size: 13px;
+      font-size: clamp(10px, 1.2vw, 13px);
       letter-spacing: 0.5px;
       text-transform: uppercase;
+      text-align: center;
+      padding: 4px;
+      overflow-wrap: anywhere;
       cursor: pointer;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
@@ -201,7 +221,83 @@
       opacity: 1;
     }
 
-    
+    /* CTA Button */
+    .cta {
+      padding: 0;
+      position: relative;
+      z-index: 10;
+      margin-top: auto;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 18px 36px;
+      border: 2px solid;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      background: transparent;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-a .cta-button {
+      color: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .section-a .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #ffffff;
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .section-a .cta-button:hover {
+      color: #000000;
+      transform: scale(1.02);
+    }
+
+    .section-a .cta-button:hover::before {
+      opacity: 1;
+    }
+
+    .section-b .cta-button {
+      color: #000000;
+      border-color: #000000;
+    }
+
+    .section-b .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #000000;
+      opacity: 0;
+      z-index: -1;
+      transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .section-b .cta-button:hover {
+      color: #ffffff;
+      transform: scale(1.02);
+    }
+
+    .section-b .cta-button:hover::before {
+      opacity: 1;
+    }
 
     /* Audio controls */
     .audio-controls {
@@ -214,6 +310,7 @@
       font-weight: 600;
       letter-spacing: 0.3px;
       text-transform: uppercase;
+      flex-wrap: wrap;
     }
 
     .section-a .audio-controls {
@@ -266,6 +363,12 @@
       cursor: pointer;
     }
 
+    .now-playing {
+      opacity: 0.6;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
     /* Responsive */
     @media (max-width: 768px) {
       .container {
@@ -275,10 +378,11 @@
 
       .section-a,
       .section-b {
-        height: auto;
-        min-height: 100vh;
-        padding: 5rem 6vw 6vw 6vw;
+        min-height: auto;
+        padding: 2rem 6vw;
       }
+
+      .section-a { padding-top: 3rem; }
 
       .section-b {
         border-left: none;
@@ -286,27 +390,24 @@
       }
 
       .blocks {
-        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        max-width: min(420px, max(200px, calc(100vh - 17rem)));
+        max-width: min(420px, max(200px, calc(100dvh - 17rem)));
         margin-bottom: 2rem;
       }
 
-      .header {
-        margin-bottom: 3rem;
-      }
+      .header { margin-bottom: 1.5rem; }
 
-      .section-a .logo,
-      .section-b .logo {
-        font-size: 20px;
-      }
+      .logo { font-size: 20px; }
 
-      .cta-button {
-        padding: 14px 28px;
-        font-size: 12px;
-      }
+      .block { font-size: clamp(10px, 3vw, 13px); }
 
-      .audio-controls {
-        font-size: 11px;
-      }
+      .audio-controls { font-size: 11px; }
+    }
+
+    @media (max-width: 380px) {
+      .volume-slider { width: 80px; }
+      .now-playing { flex-basis: 100%; }
     }
   </style>
 </head>
@@ -326,7 +427,16 @@
       <a href="https://shlokey755.github.io/Vault/"><div class="block">Vault</div></a>
     </div>
 
-    
+    <div class="cta">
+      
+      <div class="audio-controls" style="margin-top: 24px;">
+        <button class="play-button" id="playBtn" aria-label="Play or pause">▶</button>
+        <input type="range" class="volume-slider" id="volSlider" min="0" max="100" value="50" aria-label="Volume">
+        <span class="now-playing">Saturday &mdash; CrumbSnatchers</span>
+        <audio id="songA" src="saturday.mp3" preload="auto"></audio>
+        <audio id="songB" src="saturday.mp3" preload="auto"></audio>
+      </div>
+    </div>
   </div>
 
   <!-- SECTION B: White -->
@@ -347,206 +457,104 @@
 </div>
 
 <script>
-  // Web Audio API - Synthwave Track Generator
-  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  let isPlaying = false;
-  let masterGain = audioContext.createGain();
-  masterGain.connect(audioContext.destination);
-  masterGain.gain.value = 0.3;
-
+  // Seamless looping with soft edges:
+  //  - two copies of the track overlap, so the end crossfades into the start (equal-power)
+  //  - play eases in, pause eases out
+  const players = [document.getElementById('songA'), document.getElementById('songB')];
   const playBtn = document.getElementById('playBtn');
   const volSlider = document.getElementById('volSlider');
 
-  // Volume control
-  volSlider.addEventListener('input', (e) => {
-    masterGain.gain.value = (e.target.value / 100) * 0.3;
+  const XFADE = 4;        // seconds of overlap at the loop point (also the intro fade)
+  const FADE_MS = 1400;   // ease in / ease out when pressing play / pause
+
+  let vol = volSlider.value / 100;
+  let wantPlay = false, userPaused = false;
+  let cur = 0;
+  const live = new Set();           // players currently in the mix
+
+  // master envelope (smoothstep between from -> to)
+  let m = 0, mFrom = 0, mTo = 0, mStart = 0, mDur = 1, timer = null;
+  const smooth = x => x * x * (3 - 2 * x);
+  const eqPower = u => Math.sin(Math.PI / 2 * Math.max(0, Math.min(1, u)));
+
+  function fadeTo(target, ms) {
+    mFrom = m; mTo = target; mStart = performance.now(); mDur = ms;
+  }
+
+  function tick() {
+    const k = Math.min(1, (performance.now() - mStart) / mDur);
+    m = mFrom + (mTo - mFrom) * smooth(k);
+
+    live.forEach(p => {
+      const d = p.duration;
+      if (!d || isNaN(d)) return;
+      const t = p.currentTime, rem = d - t;
+      let g = 1;
+      if (t < XFADE) g *= eqPower(t / XFADE);
+      if (rem < XFADE) g *= eqPower(rem / XFADE);
+      p.volume = Math.max(0, Math.min(1, vol * m * g));
+
+      // start the other copy when this one enters its tail
+      if (wantPlay && p === players[cur] && rem <= XFADE) {
+        cur = 1 - cur;
+        const next = players[cur];
+        next.currentTime = 0;
+        next.volume = 0;
+        live.add(next);
+        next.play().catch(() => {});
+      }
+    });
+
+    // fully faded out after a pause -> actually pause
+    if (!wantPlay && m <= 0.001 && k >= 1) {
+      live.forEach(p => p.pause());
+      clearInterval(timer); timer = null;
+    }
+  }
+
+  function ensureTimer() { if (!timer) timer = setInterval(tick, 30); }
+
+  function start() {
+    wantPlay = true;
+    playBtn.textContent = '\u23F8';
+    if (live.size === 0) live.add(players[cur]);
+    const plays = [...live].map(p => p.play());
+    fadeTo(1, FADE_MS);
+    ensureTimer();
+    return Promise.all(plays);
+  }
+
+  function stop() {
+    wantPlay = false;
+    playBtn.textContent = '\u25B6';
+    fadeTo(0, FADE_MS);
+    ensureTimer();
+  }
+
+  players.forEach(p => {
+    p.volume = 0;
+    p.addEventListener('ended', () => live.delete(p));
   });
 
-  // Utility: Create an envelope
-  function createEnvelope(gain, attack, decay, sustain, release) {
-    const now = audioContext.currentTime;
-    gain.setValueAtTime(0, now);
-    gain.linearRampToValueAtTime(1, now + attack);
-    gain.linearRampToValueAtTime(sustain, now + attack + decay);
-    return now + attack + decay;
-  }
+  volSlider.addEventListener('input', e => { vol = e.target.value / 100; });
 
-  // Drum: Kick
-  function playKick(time, duration = 0.5) {
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    
-    osc.connect(gain);
-    gain.connect(masterGain);
-    
-    osc.frequency.setValueAtTime(150, time);
-    osc.frequency.exponentialRampToValueAtTime(0.01, time + duration);
-    
-    gain.setValueAtTime(1, time);
-    gain.exponentialRampToValueAtTime(0.01, time + duration);
-    
-    osc.start(time);
-    osc.stop(time + duration);
-  }
-
-  // Drum: Snare
-  function playSnare(time, duration = 0.2) {
-    const noiseBuffer = audioContext.createBufferSource();
-    const noiseGain = audioContext.createGain();
-    const buffer = audioContext.createBuffer(1, audioContext.sampleRate * duration, audioContext.sampleRate);
-    const data = buffer.getChannelData(0);
-    
-    for (let i = 0; i < buffer.length; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
-    
-    noiseBuffer.buffer = buffer;
-    noiseBuffer.connect(noiseGain);
-    noiseGain.connect(masterGain);
-    
-    noiseGain.gain.setValueAtTime(0.5, time);
-    noiseGain.gain.exponentialRampToValueAtTime(0.01, time + duration);
-    
-    noiseBuffer.start(time);
-  }
-
-  // Drum: Hi-hat
-  function playHiHat(time, duration = 0.1) {
-    const noiseBuffer = audioContext.createBufferSource();
-    const noiseGain = audioContext.createGain();
-    const buffer = audioContext.createBuffer(1, audioContext.sampleRate * duration, audioContext.sampleRate);
-    const data = buffer.getChannelData(0);
-    
-    for (let i = 0; i < buffer.length; i++) {
-      data[i] = Math.random() * 2 - 1;
-    }
-    
-    noiseBuffer.buffer = buffer;
-    noiseBuffer.connect(noiseGain);
-    noiseGain.connect(masterGain);
-    
-    noiseGain.gain.setValueAtTime(0.2, time);
-    noiseGain.gain.exponentialRampToValueAtTime(0.01, time + duration);
-    
-    noiseBuffer.start(time);
-  }
-
-  // Bass synthesizer
-  function playBass(freq, time, duration, type = 'sine') {
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const filter = audioContext.createBiquadFilter();
-    
-    osc.type = type;
-    osc.frequency.setValueAtTime(freq, time);
-    
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(800, time);
-    
-    osc.connect(filter);
-    filter.connect(gain);
-    gain.connect(masterGain);
-    
-    gain.setValueAtTime(0, time);
-    gain.linearRampToValueAtTime(0.15, time + 0.05);
-    gain.exponentialRampToValueAtTime(0.01, time + duration);
-    
-    osc.start(time);
-    osc.stop(time + duration);
-  }
-
-  // Melody synthesizer
-  function playMelody(freq, time, duration) {
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    
-    osc.type = 'square';
-    osc.frequency.setValueAtTime(freq, time);
-    
-    osc.connect(gain);
-    gain.connect(masterGain);
-    
-    gain.setValueAtTime(0, time);
-    gain.linearRampToValueAtTime(0.08, time + 0.02);
-    gain.exponentialRampToValueAtTime(0.01, time + duration);
-    
-    osc.start(time);
-    osc.stop(time + duration);
-  }
-
-  // Main sequencer
-  function playTrack() {
-    let time = audioContext.currentTime;
-    const tempo = 120; // BPM
-    const beatDuration = (60 / tempo) / 1000; // Convert to seconds
-    const barDuration = beatDuration * 4;
-
-    // 8-bar loop
-    for (let bar = 0; bar < 8; bar++) {
-      const barTime = time + bar * barDuration;
-
-      // Kicks: on 1, 2+, 3, 4
-      playKick(barTime, 0.4);
-      playKick(barTime + beatDuration * 1.5, 0.3);
-      playKick(barTime + beatDuration * 2, 0.4);
-      playKick(barTime + beatDuration * 3.5, 0.3);
-
-      // Snare: on 2 and 4
-      playSnare(barTime + beatDuration, 0.15);
-      playSnare(barTime + beatDuration * 3, 0.15);
-
-      // Hi-hats: eighth notes
-      for (let i = 0; i < 8; i++) {
-        playHiHat(barTime + (beatDuration / 2) * i, 0.08);
-      }
-
-      // Bass pattern
-      const bassPattern = [55, 55, 55, 49, 55, 55, 49, 49]; // A1, A1, A1, G#1, etc.
-      for (let i = 0; i < 4; i++) {
-        const freq = 27.5 * Math.pow(2, bassPattern[i % bassPattern.length] / 12);
-        playBass(freq, barTime + beatDuration * i, beatDuration * 0.9);
-      }
-
-      // Melody: every 2 bars
-      if (bar % 2 === 0) {
-        const melodyNotes = [
-          { freq: 440, time: 0 },          // A4
-          { freq: 494, time: beatDuration },    // B4
-          { freq: 523, time: beatDuration * 2 },    // C5
-          { freq: 587, time: beatDuration * 3 },    // D5
-        ];
-        
-        melodyNotes.forEach(note => {
-          playMelody(note.freq, barTime + note.time, beatDuration * 0.8);
-        });
-      }
-    }
-
-    // Schedule next loop
-    if (isPlaying) {
-      setTimeout(() => playTrack(), barDuration * 8 * 1000);
-    }
-  }
-
-  // Play button
   playBtn.addEventListener('click', () => {
-    if (!isPlaying) {
-      isPlaying = true;
-      audioContext.resume().then(() => {
-        playBtn.textContent = '⏸';
-        playTrack();
-      });
-    } else {
-      isPlaying = false;
-      playBtn.textContent = '▶';
-    }
+    if (wantPlay) { userPaused = true; stop(); }
+    else { userPaused = false; start().catch(() => {}); }
   });
 
-  // Auto-start
-  window.addEventListener('click', () => {
-    if (audioContext.state === 'suspended') {
-      audioContext.resume();
-    }
+  // Try to autoplay; browsers usually block it until the visitor interacts,
+  // so fall back to starting on the first click/tap/keypress anywhere.
+  function onFirstGesture(e) {
+    if (e.target.closest && e.target.closest('.audio-controls')) return;
+    if (!userPaused && !wantPlay) start().catch(() => {});
+    ['pointerdown', 'keydown'].forEach(ev => window.removeEventListener(ev, onFirstGesture));
+  }
+  start().catch(() => {
+    wantPlay = false;
+    playBtn.textContent = '\u25B6';
+    m = 0; mFrom = 0; mTo = 0;
+    ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, onFirstGesture));
   });
 </script>
 
